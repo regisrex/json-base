@@ -1,6 +1,6 @@
 {
   "name": "@ndzhwr/json-base",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "main": "dist/index.js",
   "description": "A simple json-as-db tool with an orm,  for nodejs, compatible with js and ts.",
   "files": [
@@ -34,10 +34,10 @@
   "type": "module",
   "scripts": {
     "lint": "npx eslint  --ext .ts --fix",
-    "build": "tsc",
+    "build": "node init && tsc",
     "cli:init": " node dist/cli/index.js --init",
     "cli:help": " node dist/cli/index.js --help",
-    "dev": "nodemon dist/index.js",
+    "dev": "node init && nodemon dist/index.js",
     "test": "vitest"
   },
   "bin": {
@@ -49,7 +49,8 @@
     }
   },
   "dependencies": {
-    "chalk": "^5.2.0"
+    "chalk": "^5.2.0",
+    "node-fetch": "^3.3.2"
   },
   "devDependencies": {
     "@types/chalk": "^2.2.0",
